@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportorium • Perlengkapan Olahraga Premium</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>🏋️ SPORTORIUM</h2>
+        <div class="menu">
+            <a href="#" class="menu-link active" data-target="dashboard">📊 Dashboard</a>
+            <a href="#" class="menu-link" data-target="daftar member">👤 Daftar Member</a>
+            <a href="#" class="menu-link" data-target="katalog">📦 Katalog</a>
+            <a href="#" class="menu-link" data-target="wishlist">❤️ Wishlist</a>
+            <a href="#" class="menu-link" data-target="pesanan">📋 Pesanan Saya</a>
+            <a href="#" class="menu-link" data-target="kontak">📞 Kontak</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <span id="dateTime">📅 --:--:--</span>
+                <div class="cart-icon" id="cartIcon">
+                    🛒
+                    <div class="cart-count" id="cartCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="content-section active">
+            <h2 style="color: white; margin-bottom: 20px;">📈 Statistik Toko</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">1,099</div>
+                    <div class="stat-label">Total Member</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Produk Tersedia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number">Rp 45.8M</div>
+                    <div class="stat-label">Total Penjualan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number">4.8/5</div>
+                    <div class="stat-label">Rating Kepuasan</div>
+                </div>
+            </div>
+
+            <h2 style="color: white; margin-top: 30px; margin-bottom: 20px;">🌟 Produk Terpopuler</h2>
+            <div class="cards" id="popularProducts"></div>
+        </div>
+
+        <div id="daftar member" class="content-section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; align-items: start;">
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 18px; border-bottom: 3px solid #3498db; padding-bottom: 10px;">📝 Form Pendaftaran</h3>
+                    <form id="formPendaftaran" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="hidden" id="memberId">
+                         <div>
+                             <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Nama Lengkap</label>
+                             <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required>
+                         </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Email</label>
+                            <input type="email" id="email" placeholder="Masukkan email Anda" required>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">No. Telepon</label>
+                            <input type="tel" id="hp" placeholder="Contoh: 08123456789" required>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Tanggal Lahir</label>
+                            <input type="date" id="tglLahir" required>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Jenis Kelamin</label>
+                            <select id="jk" required>
+                                <option value="">-- Pilih Jenis Kelamin --</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Alamat</label>
+                            <textarea id="alamat" placeholder="Masukkan alamat lengkap Anda" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" style="background-color: #3498db; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.3s; margin-top: 10px;">
+                            Daftar Member
+                        </button>
+                    </form>
+                </div>
+
+                <div style="flex: 1.2; min-width: 300px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); height: fit-content;">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 18px; border-bottom: 3px solid #27ae60; padding-bottom: 10px;">✨ Keuntungan Member</h3>      
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div style="background: #27ae60; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+                            <div>
+                                <h4 style="color: #2c3e50; margin-bottom: 5px; font-size: 15px;">Diskon Eksklusif</h4>
+                                <p style="color: #7f8c8d; margin: 0; font-size: 13px;">Dapatkan diskon hingga 30% untuk semua produk</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div style="background: #27ae60; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+                            <div>
+                                <h4 style="color: #2c3e50; margin-bottom: 5px; font-size: 15px;">Program Loyalitas</h4>
+                                <p style="color: #7f8c8d; margin: 0; font-size: 13px;">Kumpulkan poin setiap pembelian dan tukarkan dengan hadiah</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div style="background: #27ae60; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+                            <div>
+                                <h4 style="color: #2c3e50; margin-bottom: 5px; font-size: 15px;">Akses Produk Baru</h4>
+                                <p style="color: #7f8c8d; margin: 0; font-size: 13px;">Jadilah yang pertama mendapatkan koleksi terbaru kami</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div style="background: #27ae60; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+                            <div>
+                                <h4 style="color: #2c3e50; margin-bottom: 5px; font-size: 15px;">Gratis Ongkir</h4>
+                                <p style="color: #7f8c8d; margin: 0; font-size: 13px;">Gratis ongkos kirim untuk setiap pembelian di atas Rp 100.000</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div style="background: #27ae60; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</div>
+                            <div>
+                                <h4 style="color: #2c3e50; margin-bottom: 5px; font-size: 15px;">Dukungan Prioritas</h4>
+                                <p style="color: #7f8c8d; margin: 0; font-size: 13px;">Layanan customer service prioritas 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #ecf0f1; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                        <p style="color: #2c3e50; margin: 0; font-size: 13px;"><strong>💡 Tips:</strong> Daftar sekarang dan dapatkan bonus poin awal 100 poin!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="grid-column: 1 / -1; margin-top: 22px;">
+                <h3 style="color: #2c3e50; margin-bottom: 12px;">📋 Daftar Member Terdaftar</h3>
+                <div style="display:flex; gap:10px; margin-bottom:12px;">
+                    <input id="searchMember" type="text" placeholder="🔍 Cari member..." style="flex:1; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                    <button type="button" onclick="renderMembers()" style="background:#95a5a6; color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer;">Refresh</button>
+                </div>
+                <div id="memberList" class="member-list">
+                    <p style="color:#7f8c8d;">Belum ada member.</p>
+                </div>
+            </div>
+         </div>
+
+        <div id="katalog" class="content-section">
+            <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 15px;">
+                <input type="text" id="searchPeminjam" placeholder="🔍 Cari Produk..." style="flex: 1; min-width: 200px;">
+                <div class="filter-container" style="flex: 1;">
+                    <select id="filterKategori" style="flex: 1; min-width: 150px;">
+                        <option value="">Semua Kategori</option>
+                        <option value="Sepatu">👟 Sepatu</option>
+                        <option value="Bola">⚽ Bola</option>
+                        <option value="Beban">🏋️ Beban</option>
+                        <option value="Raket">🎾 Raket</option>
+                        <option value="Aksesori">🎒 Aksesori</option>
+                        <option value="Pakaian">👕 Pakaian</option>
+                        <option value="Yoga">🧘 Yoga</option>
+                        <option value="Renang">🏊 Renang</option>
+                        <option value="Tas">🎒 Tas</option>
+                        <option value="Skateboard">🛹 Skateboard</option>
+                        <option value="Helm">🪖 Helm</option>
+                    </select>
+                    <select id="filterHarga" style="flex: 1; min-width: 150px;">
+                         <option value="">Semua Harga</option>
+                         <option value="800000">Di bawah Rp 800.000</option>
+                         <option value="1200000">Rp 800.000 - Rp 1.200.000</option>
+                         <option value="1500000">Rp 1.200.000 - Rp 1.500.000</option>
+                         <option value="9999999">Di atas Rp 1.500.000</option>
+                     </select>
+                 </div>
+             </div>
+
+            <div class="cards" id="daftarKatalog" style="margin-top:25px;">
+            </div>
+        </div>
+
+        <div id="kontak" class="content-section">
+            <div style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; align-items: flex-start;">
+                <div style="flex: 1; min-width: 300px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); height: fit-content;">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 18px; border-bottom: 3px solid #3498db; padding-bottom: 10px;">📍 Informasi Kontak</h3>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #3498db; margin-bottom: 8px; font-size: 15px;">📞 Telepon</h4>
+                        <p style="color: #7f8c8d; margin: 0; font-size: 14px;">+62 821-1234-5678</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #3498db; margin-bottom: 8px; font-size: 15px;">✉️ Email</h4>
+                        <p style="color: #7f8c8d; margin: 0; font-size: 14px;">info@tokosepatu.com</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #3498db; margin-bottom: 8px; font-size: 15px;">📍 Alamat</h4>
+                        <p style="color: #7f8c8d; margin: 0; font-size: 14px;">Jl. Sepatu No. 123, Jakarta Pusat<br>DKI Jakarta, Indonesia</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: #3498db; margin-bottom: 8px; font-size: 15px;">🕐 Jam Operasional</h4>
+                        <p style="color: #7f8c8d; margin: 0; font-size: 14px;">Senin - Jumat: 09:00 - 18:00<br>Sabtu: 10:00 - 16:00<br>Minggu: Tutup</p>
+                    </div>
+                    <hr style="border: none; border-top: 1px solid #ecf0f1; margin: 20px 0;">
+                    <div>
+                        <h4 style="color: #3498db; margin-bottom: 15px; font-size: 15px;">Ikuti Kami</h4>
+                        <div style="display: flex; gap: 12px;">
+                            <a href="#" style="display: inline-block; width: 40px; height: 40px; background: #3498db; color: white; border-radius: 50%; text-align: center; line-height: 40px; text-decoration: none; transition: background-color 0.3s;">f</a>
+                            <a href="#" style="display: inline-block; width: 40px; height: 40px; background: #3498db; color: white; border-radius: 50%; text-align: center; line-height: 40px; text-decoration: none; transition: background-color 0.3s;">📷</a>
+                            <a href="#" style="display: inline-block; width: 40px; height: 40px; background: #3498db; color: white; border-radius: 50%; text-align: center; line-height: 40px; text-decoration: none; transition: background-color 0.3s;">𝕏</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="flex: 1.2; min-width: 300px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 18px; border-bottom: 3px solid #3498db; padding-bottom: 10px;">✉️ Kirim Pesan</h3>
+                    <form id="formKontak" style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Nama Lengkap</label>
+                            <input type="text" id="kontakNama" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Email</label>
+                            <input type="email" id="kontakEmail" placeholder="Masukkan email Anda" required>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">No. Telepon</label>
+                            <input type="tel" id="kontakTelp" placeholder="Masukkan nomor telepon">
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Subjek</label>
+                            <select id="kontakSubjek" required>
+                                <option value="">-- Pilih Subjek --</option>
+                                <option value="Pertanyaan Produk">Pertanyaan Produk</option>
+                                <option value="Keluhan">Keluhan</option>
+                                <option value="Saran">Saran</option>
+                                <option value="Kerjasama">Kerjasama</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #2c3e50; font-weight: 500; margin-bottom: 8px; font-size: 14px;">Pesan</label>
+                            <textarea id="kontakPesan" placeholder="Tulis pesan Anda di sini..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="wishlist" class="content-section">
+            <h2 style="color: white; margin-bottom: 20px;">❤️ Wishlist Saya</h2>
+            <div class="wishlist-container" id="wishlistContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💔</div>
+                    <div class="empty-state-text">Wishlist Anda masih kosong</div>
+                    <p style="font-size: 14px;">Tambahkan produk favorit dengan mengklik ikon hati di katalog</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="pesanan" class="content-section">
+            <button class="btn-clear" onclick="clearHistory()">🗑️ Hapus History (Batal & Selesai)</button>
+            <div id="pesananContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-text">Belum ada pesanan</div>
+                    <p style="font-size: 14px;">Mulai berbelanja untuk melihat history pesanan Anda</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">🛒 Keranjang Belanja</h2>
+            <div id="cartItems" style="flex: 1; overflow-y: auto;"></div>
+            <div class="cart-total">
+                Total: Rp <span id="totalPrice">0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+            <button style="background: #95a5a6; margin-top: 10px;" onclick="closeCart()">Tutup</button>
+        </div>
+    </div>
+
+    <div class="cart-modal" id="checkoutModal" aria-hidden="true">
+        <div class="cart-content" style="width:600px; max-height:90vh;">
+            <h2 style="margin-bottom:12px; color:#2c3e50;">💳 Checkout — Lengkapi Pesanan</h2>
+            <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <input type="text" id="buyerName" placeholder="Nama lengkap" required>
+                    <input type="email" id="buyerEmail" placeholder="Email" required>
+                    <input type="tel" id="buyerPhone" placeholder="No. Telepon" required>
+                    <input type="text" id="buyerCity" placeholder="Kota / Kab" required>
+                </div>
+                <textarea id="buyerAddress" rows="3" placeholder="Alamat lengkap" style="margin-top:10px;" required></textarea>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <select id="paymentMethod" required style="flex:1;">
+                        <option value="">Pilih Metode Pembayaran</option>
+                        <option value="transfer">Transfer Bank</option>
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="ewallet">E-Wallet</option>
+                    </select>
+                    <select id="shippingMethod" required style="flex:1;">
+                        <option value="">Pilih Pengiriman</option>
+                        <option value="jne">JNE</option>
+                        <option value="tiki">TIKI</option>
+                        <option value="gosend">GOSEND</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button type="submit" class="checkout-btn">Bayar & Pesan</button>
+                    <button type="button" style="background:#95a5a6;" onclick="closeCheckout()">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
